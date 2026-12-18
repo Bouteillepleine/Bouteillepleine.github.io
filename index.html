@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnePlus Kernels: KernelSU Next, SukiSU, BakaSU + SUSFS | NMS</title>
+<meta name="description" content="Custom kernels for OnePlus 10 to 15, Nord, Ace and Pad. KernelSU Next, SukiSU Nova or BakaSU root with SUSFS, BORE, ADIOS, BBRv3 and CVE fixes.">
+<link rel="canonical" href="https://bouteillepleine.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OnePlus Kernels with KernelSU Next, SukiSU, BakaSU + SUSFS">
+<meta property="og:description" content="49 OnePlus phones and tablets, OxygenOS and ColorOS 16 and 17. Root, SUSFS, BORE, ADIOS, BBRv3, CVE fixes.">
+<meta property="og:url" content="https://bouteillepleine.github.io/">
+<meta name="theme-color" content="#6C4AB6">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "OnePlus kernels",
+  "itemListElement": [
+    {"@type": "SoftwareSourceCode", "position": 1, "name": "OnePlus kernels with KernelSU Next + SUSFS", "codeRepository": "https://github.com/Bouteillepleine/OnePlus-KsuNext_NMS", "programmingLanguage": "C", "targetProduct": {"@type": "SoftwareApplication", "name": "OnePlus kernel", "operatingSystem": "Android"}},
+    {"@type": "SoftwareSourceCode", "position": 2, "name": "OnePlus kernels with SukiSU Nova + SUSFS", "codeRepository": "https://github.com/Bouteillepleine/OnePlus-SukiSu_NMS", "programmingLanguage": "C", "targetProduct": {"@type": "SoftwareApplication", "name": "OnePlus kernel", "operatingSystem": "Android"}},
+    {"@type": "SoftwareSourceCode", "position": 3, "name": "OnePlus kernels with BakaSU + SUSFS", "codeRepository": "https://github.com/Bouteillepleine/OnePlus-BakaSu_NMS", "programmingLanguage": "C", "targetProduct": {"@type": "SoftwareApplication", "name": "OnePlus kernel", "operatingSystem": "Android"}}
+  ]
+}
+</script>
+<style>
+:root {
+  --bg: #fbfaf8; --fg: #1d1b20; --muted: #5f5a66; --line: #e4e0e8;
+  --card: #ffffff; --accent: #6C4AB6; --accent-fg: #ffffff; --warn-bg: #fff6e6; --warn-line: #e8b45a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141217; --fg: #ece8f0; --muted: #a49eab; --line: #2c2832;
+    --card: #1c1920; --accent: #9b7cf0; --accent-fg: #141217; --warn-bg: #2a2214; --warn-line: #8a6a2a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 960px; margin: 0 auto; padding: 0 20px 64px; }
+a { color: var(--accent); }
+header.hero { padding: 56px 0 24px; }
+h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; margin: 48px 0 12px; }
+h3 { font-size: 17px; margin: 0 0 6px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 680px; margin: 0; }
+.roots { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.card .actions { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn { display: inline-block; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: var(--accent-fg); text-decoration: none; font-weight: 600; font-size: 15px; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+.card img { height: 20px; }
+.warn { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 12px 16px; font-size: 15px; margin-top: 24px; }
+#filter { width: 100%; max-width: 360px; padding: 9px 12px; font: inherit; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); margin-bottom: 14px; }
+.kgroup { margin-bottom: 18px; }
+.kgroup h3 code { font-size: 15px; }
+.kgroup ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.kgroup li { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 3px 11px; font-size: 14px; }
+.kgroup li.hide, .kgroup.hide { display: none; }
+#nomatch { color: var(--muted); display: none; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 24px; padding-left: 18px; margin: 0; }
+ol li, .features li { margin-bottom: 6px; }
+details { border-top: 1px solid var(--line); padding: 12px 0; }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: 8px 0 0; color: var(--muted); }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.92em; }
+footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <h1>OnePlus kernels with KernelSU Next, SukiSU or BakaSU + SUSFS</h1>
+  <p class="lead">Custom kernels for 49 OnePlus phones and tablets: OnePlus 10 to 15, Nord, Ace, Turbo and Pad, on OxygenOS and ColorOS 16 and 17. Root, SUSFS, the BORE and ADIOS schedulers, BBRv3 and critical CVE fixes.</p>
+</header>
+
+<section aria-labelledby="pick">
+  <h2 id="pick">Pick your root</h2>
+  <div class="roots">
+    <article class="card">
+      <h3>KernelSU Next</h3>
+      <p>Kernel with <a href="https://github.com/KernelSU-Next/KernelSU-Next">KernelSU Next</a> root and SUSFS, plus its manager APK.</p>
+      <img src="https://img.shields.io/github/v/release/Bouteillepleine/OnePlus-KsuNext_NMS?label=latest&color=6C4AB6" alt="Latest KernelSU Next kernel release">
+      <div class="actions">
+        <a class="btn" href="https://github.com/Bouteillepleine/OnePlus-KsuNext_NMS/releases/latest">Download</a>
+        <a class="btn ghost" href="https://github.com/Bouteillepleine/OnePlus-KsuNext_NMS">Source</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>SukiSU Nova</h3>
+      <p>Kernel with <a href="https://github.com/SukiSU-Nova/SukiSU-Nova">SukiSU Nova</a> (ex SukiSU Ultra) root and SUSFS, plus its manager APK.</p>
+      <img src="https://img.shields.io/github/v/release/Bouteillepleine/OnePlus-SukiSu_NMS?label=latest&color=6C4AB6" alt="Latest SukiSU Nova kernel release">
+      <div class="actions">
+        <a class="btn" href="https://github.com/Bouteillepleine/OnePlus-SukiSu_NMS/releases/latest">Download</a>
+        <a class="btn ghost" href="https://github.com/Bouteillepleine/OnePlus-SukiSu_NMS">Source</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>BakaSU</h3>
+      <p>Kernel with <a href="https://github.com/Baka-SU/BakaSU">BakaSU</a> root and SUSFS, plus its manager APK.</p>
+      <img src="https://img.shields.io/github/v/release/Bouteillepleine/OnePlus-BakaSu_NMS?label=latest&color=6C4AB6" alt="Latest BakaSU kernel release">
+      <div class="actions">
+        <a class="btn" href="https://github.com/Bouteillepleine/OnePlus-BakaSu_NMS/releases/latest">Download</a>
+        <a class="btn ghost" href="https://github.com/Bouteillepleine/OnePlus-BakaSu_NMS">Source</a>
+      </div>
+    </article>
+  </div>
+  <p class="warn">A custom kernel can break hardware key attestation: Google Wallet tap-to-pay, Play Integrity STRONG and some banking apps may stop working. Unlocking the bootloader wipes your data. Back up your stock <code>boot.img</code> first.</p>
+</section>
+
+<section aria-labelledby="devices">
+  <h2 id="devices">Supported devices</h2>
+  <input id="filter" type="search" placeholder="Find your device, e.g. OnePlus 13" aria-label="Filter devices">
+  <p id="nomatch">No match. Check the full list in each release's <code>00_DOWNLOADS.md</code>.</p>
+
+  <div class="kgroup"><h3><code>android16-6.12</code></h3><ul>
+    <li>OnePlus 15</li><li>OnePlus 15R</li><li>OnePlus 15T</li><li>OnePlus Ace 6 Ultra</li><li>OnePlus Ace 6T</li><li>OnePlus Pad 3 Pro</li><li>OnePlus Pad 4</li><li>OnePlus Pad Lite</li>
+  </ul></div>
+
+  <div class="kgroup"><h3><code>android15-6.6</code></h3><ul>
+    <li>OnePlus 13</li><li>OnePlus 13S</li><li>OnePlus 13T</li><li>OnePlus Nord 6</li><li>OnePlus Ace 5 Pro</li><li>OnePlus Ace 5 Ultra</li><li>OnePlus Ace 6</li><li>OnePlus Turbo 6</li><li>OnePlus Pad 2 (MT6991)</li><li>OnePlus Pad 2 Pro</li><li>OnePlus Pad 3 (SM8750)</li>
+  </ul></div>
+
+  <div class="kgroup"><h3><code>android14-6.1</code></h3><ul>
+    <li>OnePlus 12</li><li>OnePlus 13R</li><li>OnePlus Nord 4</li><li>OnePlus Nord CE4 Lite</li><li>OnePlus Nord 5</li><li>OnePlus Nord CE5</li><li>OnePlus Nord CE6</li><li>OnePlus Nord CE6 Lite</li><li>OnePlus Ace 3 Pro</li><li>OnePlus Ace 3V</li><li>OnePlus Ace 5</li><li>OnePlus Ace 5 Racing</li><li>OnePlus Turbo 6V</li><li>OnePlus Turbo 6X</li><li>OnePlus Pad 2 (SM8650)</li><li>OnePlus Pad Go 2</li><li>OnePlus Pad 3 (MT6897)</li><li>OnePlus Pad Pro</li>
+  </ul></div>
+
+  <div class="kgroup"><h3><code>android13-5.15</code></h3><ul>
+    <li>OnePlus 11</li><li>OnePlus 12R</li><li>OnePlus Open</li><li>OnePlus Nord CE4</li><li>OnePlus Ace 2 Pro</li><li>OnePlus Ace 3</li>
+  </ul></div>
+
+  <div class="kgroup"><h3><code>android12-5.10</code></h3><ul>
+    <li>OnePlus 10 Pro</li><li>OnePlus 11R</li><li>OnePlus Nord 3</li><li>OnePlus Ace 2</li><li>OnePlus Ace 2V</li><li>OnePlus Pad (MT6983)</li>
+  </ul></div>
+</section>
+
+<section aria-labelledby="features">
+  <h2 id="features">What's in the kernel</h2>
+  <ul class="features">
+    <li><a href="https://gitlab.com/simonpunk/susfs4ksu">SUSFS</a> root hiding</li>
+    <li><a href="https://github.com/firelzrd/bore-scheduler">BORE</a> CPU scheduler</li>
+    <li><a href="https://github.com/firelzrd/adios">ADIOS</a> I/O scheduler: 43% faster cold app launches under write load on the OnePlus 15</li>
+    <li>BBRv3 and ECN for TCP</li>
+    <li>12 to 21 critical CVE fixes per kernel</li>
+    <li>WireGuard, IP sets, IPv6 NAT, TTL target</li>
+    <li>AutoFDO on 6.12, MLGO on 6.6 and 6.12</li>
+    <li>NTSync and Droidspaces</li>
+    <li>KMI check against the stock kernel on every build</li>
+    <li>Optional <a href="https://github.com/Bouteillepleine/NoMount-Suite">NoMount Suite</a>: modules load with nothing in <code>/proc/mounts</code></li>
+  </ul>
+</section>
+
+<section aria-labelledby="install">
+  <h2 id="install">Install</h2>
+  <p>You need an unlocked bootloader, a backup of your stock <code>boot.img</code> and <a href="https://github.com/fatalcoder524/KernelFlasher/releases">Kernel Flasher</a>.</p>
+  <ol>
+    <li>Pick a root above and open its latest release.</li>
+    <li>Download the <code>AK3_</code> ZIP for your device and the manager APK.</li>
+    <li>Flash the ZIP with Kernel Flasher and install the APK.</li>
+    <li>Reboot.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">FAQ</h2>
+  <details>
+    <summary>Which root should I pick?</summary>
+    <p>The three builds share the same kernel and patches. Only the root and its manager app differ.</p>
+  </details>
+  <details>
+    <summary>Which ZIP is mine?</summary>
+    <p>Find your device in the list above. The ZIP name carries its kernel branch, for example <code>AK3_OP-SNAPDRAGON_android16-6.12.69_…</code>. Match it to <code>uname -r</code> on your phone.</p>
+  </details>
+  <details>
+    <summary>Does it work on ColorOS?</summary>
+    <p>Yes. The builds cover OxygenOS and ColorOS 16 and 17.</p>
+  </details>
+  <details>
+    <summary>What is NoMount Suite?</summary>
+    <p>A metamodule that loads root modules without mounting anything. It is built into these kernels and stays off unless you install its <code>00_</code> module.</p>
+  </details>
+  <details>
+    <summary>How do I go back to stock?</summary>
+    <p>Flash your stock <code>boot.img</code> from fastboot: <code>fastboot flash boot boot.img</code>.</p>
+  </details>
+</section>
+
+<footer>
+  <a href="https://github.com/Bouteillepleine/OnePlus-KsuNext_NMS">KernelSU Next builds</a> ·
+  <a href="https://github.com/Bouteillepleine/OnePlus-SukiSu_NMS">SukiSU Nova builds</a> ·
+  <a href="https://github.com/Bouteillepleine/OnePlus-BakaSu_NMS">BakaSU builds</a> ·
+  <a href="https://github.com/Bouteillepleine/NoMount-Suite">NoMount Suite</a>
+</footer>
+
+</main>
+<script>
+const f = document.getElementById('filter');
+const groups = [...document.querySelectorAll('.kgroup')];
+f.addEventListener('input', () => {
+  const q = f.value.trim().toLowerCase();
+  let any = false;
+  for (const g of groups) {
+    let hit = false;
+    for (const li of g.querySelectorAll('li')) {
+      const m = !q || li.textContent.toLowerCase().includes(q);
+      li.classList.toggle('hide', !m);
+      hit ||= m;
+    }
+    g.classList.toggle('hide', !hit);
+    any ||= hit;
+  }
+  document.getElementById('nomatch').style.display = any ? 'none' : 'block';
+});
+</script>
+</body>
+</html>
