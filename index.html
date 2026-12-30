@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OnePlus Kernels: KernelSU Next, SukiSU, BakaSU + SUSFS | NMS</title>
-<meta name="description" content="Custom kernels for OnePlus 10 to 15, Nord, Ace and Pad. KernelSU Next, SukiSU Nova or BakaSU root with SUSFS, BORE, ADIOS, BBRv3 and CVE fixes.">
+<meta name="description" content="Custom kernels for OnePlus 10 to 15, Nord, Ace and Pad, test builds for OPPO and Realme. KernelSU Next, SukiSU or BakaSU root with SUSFS, BORE and CVE fixes.">
 <link rel="canonical" href="https://bouteillepleine.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="OnePlus Kernels with KernelSU Next, SukiSU, BakaSU + SUSFS">
-<meta property="og:description" content="49 OnePlus phones and tablets, OxygenOS and ColorOS 16 and 17. Root, SUSFS, BORE, ADIOS, BBRv3, CVE fixes.">
+<meta property="og:description" content="49 OnePlus phones and tablets, OxygenOS and ColorOS 16 and 17. Root, SUSFS, BORE, ADIOS, BBRv3, CVE fixes. Test builds for OPPO and Realme.">
 <meta property="og:url" content="https://bouteillepleine.github.io/">
 <meta name="theme-color" content="#6C4AB6">
 <meta name="msvalidate.01" content="9B12BF5ECC66CF527C604937B72633A1">
@@ -20,7 +20,8 @@
   "itemListElement": [
     {"@type": "SoftwareSourceCode", "position": 1, "name": "OnePlus kernels with KernelSU Next + SUSFS", "codeRepository": "https://github.com/Bouteillepleine/OnePlus-KsuNext_NMS", "programmingLanguage": "C", "targetProduct": {"@type": "SoftwareApplication", "name": "OnePlus kernel", "operatingSystem": "Android"}},
     {"@type": "SoftwareSourceCode", "position": 2, "name": "OnePlus kernels with SukiSU Nova + SUSFS", "codeRepository": "https://github.com/Bouteillepleine/OnePlus-SukiSu_NMS", "programmingLanguage": "C", "targetProduct": {"@type": "SoftwareApplication", "name": "OnePlus kernel", "operatingSystem": "Android"}},
-    {"@type": "SoftwareSourceCode", "position": 3, "name": "OnePlus kernels with BakaSU + SUSFS", "codeRepository": "https://github.com/Bouteillepleine/OnePlus-BakaSu_NMS", "programmingLanguage": "C", "targetProduct": {"@type": "SoftwareApplication", "name": "OnePlus kernel", "operatingSystem": "Android"}}
+    {"@type": "SoftwareSourceCode", "position": 3, "name": "OnePlus kernels with BakaSU + SUSFS", "codeRepository": "https://github.com/Bouteillepleine/OnePlus-BakaSu_NMS", "programmingLanguage": "C", "targetProduct": {"@type": "SoftwareApplication", "name": "OnePlus kernel", "operatingSystem": "Android"}},
+    {"@type": "SoftwareSourceCode", "position": 4, "name": "OnePlus, OPPO and Realme kernels with SUSFS (test builds)", "codeRepository": "https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS", "programmingLanguage": "C", "targetProduct": {"@type": "SoftwareApplication", "name": "OnePlus, OPPO and Realme kernel", "operatingSystem": "Android"}}
   ]
 }
 </script>
@@ -53,6 +54,8 @@ h3 { font-size: 17px; margin: 0 0 6px; }
 .card .actions { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: var(--accent-fg); text-decoration: none; font-weight: 600; font-size: 15px; }
 .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+.wide { margin-top: 14px; }
+.tag { display: inline-block; margin-left: 6px; padding: 1px 9px; border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 999px; font-size: 13px; font-weight: 600; vertical-align: 1px; }
 .card img { height: 20px; width: auto; align-self: flex-start; }
 .warn { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 12px 16px; font-size: 15px; margin-top: 24px; }
 #filter { width: 100%; max-width: 360px; padding: 9px 12px; font: inherit; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); margin-bottom: 14px; }
@@ -60,8 +63,11 @@ h3 { font-size: 17px; margin: 0 0 6px; }
 .kgroup h3 code { font-size: 15px; }
 .kgroup ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .kgroup li { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 3px 11px; font-size: 14px; }
-.kgroup li.hide, .kgroup.hide { display: none; }
+.kgroup li.hide, .kgroup.hide, .kset.hide { display: none; }
+.kset > h3 { font-size: 18px; margin: 28px 0 4px; }
+.kset > p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
 #nomatch { color: var(--muted); display: none; }
+.more { margin: 22px 0 8px; }
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 24px; padding-left: 18px; margin: 0; }
 ol li, .features li { margin-bottom: 6px; }
 details { border-top: 1px solid var(--line); padding: 12px 0; }
@@ -77,7 +83,7 @@ footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px;
 
 <header class="hero">
   <h1>OnePlus kernels with KernelSU Next, SukiSU or BakaSU + SUSFS</h1>
-  <p class="lead">Custom kernels for 49 OnePlus phones and tablets: OnePlus 10 to 15, Nord, Ace, Turbo and Pad, on OxygenOS and ColorOS 16 and 17. Root, SUSFS, the BORE and ADIOS schedulers, BBRv3 and critical CVE fixes.</p>
+  <p class="lead">Custom kernels for 49 OnePlus phones and tablets: OnePlus 10 to 15, Nord, Ace, Turbo and Pad, on OxygenOS and ColorOS 16 and 17. Root, SUSFS, the BORE and ADIOS schedulers, BBRv3 and critical CVE fixes. OPPO, Realme and POCO phones: see the <a href="#oplus">test builds</a>.</p>
 </header>
 
 <section aria-labelledby="pick">
@@ -111,6 +117,16 @@ footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px;
       </div>
     </article>
   </div>
+  <article class="card wide" id="oplus">
+    <h3>OnePlus, OPPO and Realme <span class="tag">Test builds</span></h3>
+    <img src="https://img.shields.io/github/v/release/Bouteillepleine/OPlus-Kernels_SUSFS_NMS?include_prereleases&amp;filter=nm*&amp;label=latest&amp;color=6C4AB6" alt="Latest OPlus kernel release">
+    <p>One kernel per kernel generation instead of one per phone, with SUSFS and the root you like: <a href="https://github.com/tiann/KernelSU">KernelSU</a>, <a href="https://github.com/KernelSU-Next/KernelSU-Next">KernelSU Next</a>, <a href="https://github.com/SukiSU-Nova/SukiSU-Nova">SukiSU Nova</a>, <a href="https://github.com/Baka-SU/BakaSU">BakaSU</a> or <a href="https://github.com/LyraVoid/FinaSU">FinaSU</a>. Open the releases and take the newest one that starts with <code>nm</code>. Tried one? <a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/issues/new">Tell us</a> what works and what does not.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/releases">Releases</a>
+      <a class="btn ghost" href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS">Source</a>
+    </div>
+  </article>
+  <p class="warn" id="oneplus-16"><strong>OnePlus 16: testers wanted.</strong> Nobody has confirmed yet that these kernels start on a phone. They are for the Chinese model (PYB110) on 17.0.2.301 or 302. <a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS#oneplus-16-testers-wanted">How to test</a>. After updating to 17.0.2.302, never flash 301 or older.</p>
   <p class="warn">A custom kernel can break hardware key attestation: Google Wallet tap-to-pay, Play Integrity STRONG and some banking apps may stop working. Unlocking the bootloader wipes your data. Back up your stock <code>boot.img</code> first.</p>
 </section>
 
@@ -119,6 +135,9 @@ footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px;
   <input id="filter" type="search" placeholder="Find your device, e.g. OnePlus 13" aria-label="Filter devices">
   <p id="nomatch">No match. Check the full list in each release's <code>00_DOWNLOADS.md</code>.</p>
 
+  <div class="kset">
+  <h3>OnePlus, with KernelSU Next, SukiSU Nova or BakaSU</h3>
+  <p>By kernel branch.</p>
   <div class="kgroup"><h3><code>android16-6.12</code></h3><ul>
     <li>OnePlus 15</li><li>OnePlus 15R</li><li>OnePlus 15T</li><li>OnePlus Ace 6 Ultra</li><li>OnePlus Ace 6T</li><li>OnePlus Pad 3 Pro</li><li>OnePlus Pad 4</li><li>OnePlus Pad Lite</li>
   </ul></div>
@@ -138,6 +157,24 @@ footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px;
   <div class="kgroup"><h3><code>android12-5.10</code></h3><ul>
     <li>OnePlus 10 Pro</li><li>OnePlus 11R</li><li>OnePlus Nord 3</li><li>OnePlus Ace 2</li><li>OnePlus Ace 2V</li><li>OnePlus Pad (MT6983)</li>
   </ul></div>
+  </div>
+
+  <div class="kset">
+    <h3>More phones in the test builds</h3>
+    <p>Most of the OnePlus phones above are in them too. The table in each <a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/releases">release</a> shows the right file for each phone.</p>
+    <div class="kgroup"><h3>OnePlus</h3><ul>
+      <li>OnePlus 10T</li><li>OnePlus 10R</li><li>OnePlus Ace</li><li>OnePlus Ace Pro</li><li>OnePlus Ace Racing</li><li>OnePlus Pad Go</li><li>OnePlus 16</li>
+    </ul></div>
+    <div class="kgroup"><h3>OPPO</h3><ul>
+      <li>OPPO Find X5 Pro</li><li>OPPO Find X5 Pro (Dimensity)</li><li>OPPO Find N2</li><li>OPPO Find N2 Flip</li><li>OPPO Reno 8 Pro+</li><li>OPPO Reno 9 Pro</li><li>OPPO Reno 9 Pro+</li><li>OPPO Reno 10 Pro (PHV110)</li><li>OPPO Reno 10 Pro+</li><li>OPPO Reno 11 Pro (PJJ110)</li><li>OPPO Pad 2</li><li>OPPO Find N3</li><li>OPPO Find X6 Pro</li><li>OPPO K12</li><li>OPPO K12 Plus</li><li>OPPO PLL110</li><li>OPPO Find X7 Ultra</li><li>OPPO K12s</li><li>OPPO K13 5G</li><li>OPPO Pad 3 Pro</li><li>OPPO Reno 16 F</li><li>OPPO K15</li><li>OPPO Find N5</li><li>OPPO Find X8</li><li>OPPO Find X8 Pro</li><li>OPPO Find X8 Ultra</li><li>OPPO Find X8s</li><li>OPPO Find X8s+</li><li>OPPO Find X9s</li><li>OPPO Reno 14 Pro</li><li>OPPO Reno 15 5G</li><li>OPPO Reno 15 Pro</li><li>OPPO Reno 15c</li><li>OPPO Reno 16</li><li>OPPO Reno 16 Pro</li><li>OPPO K13 Turbo</li><li>OPPO K13 Turbo Pro</li><li>OPPO K15 Pro</li><li>OPPO K15 Pro+</li><li>OPPO Pad 4 Pro</li><li>OPPO Pad 5 (OPD2506)</li><li>OPPO Find N6</li><li>OPPO Find X9</li><li>OPPO Find X9 Pro</li><li>OPPO Find X9 Ultra</li><li>OPPO Find X9s Pro</li><li>OPPO Pad 5 Pro</li><li>OPPO Pad Mini</li>
+    </ul></div>
+    <div class="kgroup"><h3>Realme</h3><ul>
+      <li>Realme GT5 Pro</li><li>Realme GT6</li><li>Realme 16 Pro</li><li>Realme GT7 (RMX5061)</li><li>Realme 16 Pro+</li><li>Realme GT7 (China, RMX6688, unverified)</li><li>Realme GT7 Pro</li><li>Realme GT7T</li><li>Realme GT8 Pro</li><li>Realme Neo 8</li>
+    </ul></div>
+    <div class="kgroup"><h3>POCO: may work, the installer shows a warning</h3><ul>
+      <li>POCO F4 GT</li><li>POCO F5</li><li>POCO F5 Pro</li><li>POCO X6 5G</li><li>POCO M6 Pro 5G</li><li>POCO Pad</li><li>POCO Pad 5G</li><li>POCO F6 Pro</li><li>POCO Pad C1</li><li>POCO F7</li><li>POCO F7 Ultra</li><li>POCO F8 Pro</li><li>POCO X8</li><li>POCO X8s</li><li>POCO M7 5G</li><li>POCO M8 5G</li><li>POCO M8 Power 5G</li><li>POCO C85x 5G</li><li>POCO F8 Ultra</li><li>POCO F9 Pro</li><li>POCO F9 Ultra</li>
+    </ul></div>
+  </div>
 </section>
 
 <section aria-labelledby="features">
@@ -148,11 +185,21 @@ footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px;
     <li><a href="https://github.com/firelzrd/adios">ADIOS</a> I/O scheduler: 43% faster cold app launches under write load on the OnePlus 15</li>
     <li>BBRv3 and ECN for TCP</li>
     <li>12 to 21 critical CVE fixes per kernel</li>
+    <li><a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/blob/master/docs/features.md#protections">Google's kernel protections</a>: CFI, shadow call stack, bounds checks</li>
     <li>WireGuard, IP sets, IPv6 NAT, TTL target</li>
     <li>AutoFDO on 6.12, MLGO on 6.6 and 6.12</li>
     <li>NTSync and Droidspaces</li>
     <li>KMI check against the stock kernel on every build</li>
     <li>Optional <a href="https://github.com/Bouteillepleine/NoMount-Suite">NoMount Suite</a>: modules load with nothing in <code>/proc/mounts</code></li>
+  </ul>
+  <h3 class="more">Only in the OnePlus, OPPO and Realme test builds</h3>
+  <ul class="features">
+    <li>21 to 39 critical CVE fixes per kernel</li>
+    <li><a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/blob/master/docs/features.md#usb-900ma">900 mA charging</a> from a computer's USB port instead of 500 mA</li>
+    <li><a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/blob/master/docs/features.md#pps-55w">Full 55 W USB-C PPS</a> in every region, on 6.1 and 6.6 phones that only allow it in some</li>
+    <li><a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/blob/master/docs/features.md#bypass-charging">Bypass charging</a> on most 5.10 and 5.15 phones</li>
+    <li><a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/blob/master/docs/features.md#memory-cleanup">Quicker memory cleanup</a>, for example when apps close</li>
+    <li><a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS#features">All features by kernel</a></li>
   </ul>
 </section>
 
@@ -160,7 +207,7 @@ footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px;
   <h2 id="install">Install</h2>
   <p>You need an unlocked bootloader, a backup of your stock <code>boot.img</code> and <a href="https://github.com/fatalcoder524/KernelFlasher/releases">Kernel Flasher</a>.</p>
   <ol>
-    <li>Pick a root above and open its latest release.</li>
+    <li>Pick a root above and open its latest release. Test builds: the newest one that starts with <code>nm</code>.</li>
     <li>Download the <code>AK3_</code> ZIP for your device and the manager APK.</li>
     <li>Flash the ZIP with Kernel Flasher and install the APK.</li>
     <li>Reboot.</li>
@@ -171,15 +218,19 @@ footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px;
   <h2 id="faq">FAQ</h2>
   <details>
     <summary>Which root should I pick?</summary>
-    <p>The three builds share the same kernel and patches. Only the root and its manager app differ.</p>
+    <p>For OnePlus, KernelSU Next, SukiSU Nova and BakaSU share the same kernel and patches. Only the root and its manager app differ. KernelSU and FinaSU are in the test builds, next to the other three. Always use the manager APK from the same release as your kernel.</p>
   </details>
   <details>
     <summary>Which ZIP is mine?</summary>
-    <p>Find your device in the list above. The ZIP name carries its kernel branch, for example <code>AK3_OP-SNAPDRAGON_android16-6.12.69_…</code>. Match it to <code>uname -r</code> on your phone.</p>
+    <p>Find your device in the list above. The ZIP name carries its kernel branch, for example <code>AK3_OP-SNAPDRAGON_android16-6.12.69_…</code>. Match it to <code>uname -r</code> on your phone. In the test builds, find your phone in the release's table and take the column of your root.</p>
   </details>
   <details>
     <summary>Does it work on ColorOS?</summary>
     <p>Yes. The builds cover OxygenOS and ColorOS 16 and 17.</p>
+  </details>
+  <details>
+    <summary>Play Integrity fails after flashing. What can I do?</summary>
+    <p>Each kernel carries the stock name and build date of one firmware. If your phone runs another version, DEVICE and STRONG can fail. Set the kernel name of your own firmware with the SUSFS module, and again after each system update: <a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS#kernel-name-for-play-integrity">step by step</a>. On BakaSU, turn off SUSFS manager in its settings before you install the module, otherwise <code>su</code> stops working.</p>
   </details>
   <details>
     <summary>What is NoMount Suite?</summary>
@@ -195,6 +246,7 @@ footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px;
   <a href="https://github.com/Bouteillepleine/OnePlus-KsuNext_NMS">KernelSU Next builds</a> ·
   <a href="https://github.com/Bouteillepleine/OnePlus-SukiSu_NMS">SukiSU Nova builds</a> ·
   <a href="https://github.com/Bouteillepleine/OnePlus-BakaSu_NMS">BakaSU builds</a> ·
+  <a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS">OnePlus, OPPO and Realme test builds</a> ·
   <a href="https://github.com/Bouteillepleine/NoMount-Suite">NoMount Suite</a>
 </footer>
 
@@ -215,6 +267,7 @@ f.addEventListener('input', () => {
     g.classList.toggle('hide', !hit);
     any ||= hit;
   }
+  for (const s of document.querySelectorAll('.kset')) s.classList.toggle('hide', !s.querySelector('.kgroup:not(.hide)'));
   document.getElementById('nomatch').style.display = any ? 'none' : 'block';
 });
 </script>

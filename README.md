@@ -10,4 +10,6 @@ Custom kernels for 49 OnePlus phones and tablets: OnePlus 10 to 15, Nord, Ace, T
 | SukiSU Nova | [OnePlus-SukiSu_NMS](https://github.com/Bouteillepleine/OnePlus-SukiSu_NMS) |
 | BakaSU | [OnePlus-BakaSu_NMS](https://github.com/Bouteillepleine/OnePlus-BakaSu_NMS) |
 
+Test builds for OnePlus, OPPO and Realme, with KernelSU, KernelSU Next, SukiSU Nova, BakaSU or FinaSU: [OPlus-Kernels_SUSFS_NMS](https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS)
+
 Optional: [NoMount Suite](https://github.com/Bouteillepleine/NoMount-Suite), modules load with nothing in `/proc/mounts`.
