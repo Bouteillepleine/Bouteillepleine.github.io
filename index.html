@@ -241,6 +241,14 @@ footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px;
     <p>For OnePlus, KernelSU Next, SukiSU Nova and BakaSU share the same kernel and patches. Only the root and its manager app differ. KernelSU and FinaSU are in the test builds, next to the other three. Always use the manager APK from the same release as your kernel.</p>
   </details>
   <details>
+    <summary>BakaSU vs KernelSU Next: what is the difference?</summary>
+    <p>In these builds, both have the same kernel and patches, SUSFS included. Only the root and its manager app differ: <a href="https://github.com/Baka-SU/BakaSU">BakaSU</a> or <a href="https://github.com/KernelSU-Next/KernelSU-Next">KernelSU Next</a>. If you use the SUSFS module with BakaSU, turn off SUSFS manager in its settings first.</p>
+  </details>
+  <details>
+    <summary>Where do I get the BakaSU APK?</summary>
+    <p>In the <a href="https://github.com/Bouteillepleine/OnePlus-BakaSu_NMS/releases/latest">latest BakaSU release</a>, next to the kernel ZIPs: <code>BakaSU_…_normal.apk</code>. Take the APK and the ZIP from the same release, because a manager from another build does not work with the kernel.</p>
+  </details>
+  <details>
     <summary>Which ZIP is mine?</summary>
     <p>Find your device in the list above. The ZIP name carries its kernel branch, for example <code>AK3_OP-SNAPDRAGON_android16-6.12.69_…</code>. Match it to <code>uname -r</code> on your phone. In the test builds, find your phone in the release's table and take the column of your root.</p>
   </details>
