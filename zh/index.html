@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一加内核下载：SukiSU、KernelSU Next、BakaSU、FinaSU + SUSFS，支持 OPPO 与真我</title>
+<meta name="description" content="一加、OPPO、真我手机和平板的自定义内核，支持 ColorOS 16 与 17。可选 KernelSU、KernelSU Next、SukiSU、BakaSU 或 FinaSU，集成 SUSFS、BORE、ADIOS 与 BBRv3，免费开源。">
+<link rel="canonical" href="https://bouteillepleine.github.io/zh/">
+<link rel="alternate" hreflang="en" href="https://bouteillepleine.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://bouteillepleine.github.io/zh/">
+<link rel="alternate" hreflang="x-default" href="https://bouteillepleine.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="一加 / OPPO / 真我内核：KernelSU、SukiSU、BakaSU、FinaSU + SUSFS">
+<meta property="og:description" content="支持 ColorOS 16 与 17，集成 SUSFS、BORE、ADIOS、BBRv3 与高危 CVE 修复。">
+<meta property="og:url" content="https://bouteillepleine.github.io/zh/">
+<meta name="theme-color" content="#6C4AB6">
+<style>
+:root {
+  --bg: #fbfaf8; --fg: #1d1b20; --muted: #5f5a66; --line: #e4e0e8;
+  --card: #ffffff; --accent: #6C4AB6; --accent-fg: #ffffff; --warn-bg: #fff6e6; --warn-line: #e8b45a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141217; --fg: #ece8f0; --muted: #a49eab; --line: #2c2832;
+    --card: #1c1920; --accent: #9b7cf0; --accent-fg: #141217; --warn-bg: #2a2214; --warn-line: #8a6a2a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { max-width: 960px; margin: 0 auto; padding: 0 20px 64px; }
+a { color: var(--accent); }
+header.hero { padding: 32px 0 24px; }
+h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
+h2 { font-size: 22px; margin: 48px 0 12px; }
+h3 { font-size: 17px; margin: 0 0 6px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 680px; margin: 0; }
+.roots { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.card .actions { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn { display: inline-block; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: var(--accent-fg); text-decoration: none; font-weight: 600; font-size: 15px; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+.wide { margin-top: 14px; }
+.lang { padding-top: 18px; text-align: right; font-size: 15px; }
+.kgroup small { color: var(--muted); }
+.card img { height: 20px; width: auto; align-self: flex-start; }
+.warn { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 12px 16px; font-size: 15px; margin-top: 24px; }
+#filter { width: 100%; max-width: 360px; padding: 9px 12px; font: inherit; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); margin-bottom: 14px; }
+.kgroup { margin-bottom: 18px; }
+.kgroup h3 code { font-size: 15px; }
+.kgroup ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.kgroup li { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 3px 11px; font-size: 14px; }
+.kgroup li.hide, .kgroup.hide, .kset.hide { display: none; }
+.kset > h3 { font-size: 18px; margin: 28px 0 4px; }
+.kset > p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+#nomatch { color: var(--muted); display: none; }
+.more { margin: 22px 0 8px; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 24px; padding-left: 18px; margin: 0; }
+ol li, .features li { margin-bottom: 6px; }
+details { border-top: 1px solid var(--line); padding: 12px 0; }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: 8px 0 0; color: var(--muted); }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.92em; }
+footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+
+<nav class="lang"><a href="/" hreflang="en" lang="en">English</a> · <strong>中文</strong></nav>
+
+<header class="hero">
+  <h1>一加、OPPO、真我内核：KernelSU、KernelSU Next、SukiSU、BakaSU、FinaSU + SUSFS</h1>
+  <p class="lead">适用于一加、OPPO 与真我手机和平板的自定义内核，支持 ColorOS 与 OxygenOS 16、17。内核自带 root 与 SUSFS，并集成 BORE、ADIOS、BBRv3 和高危 CVE 修复。全部免费开源，在 GitHub 下载。</p>
+</header>
+
+<section aria-labelledby="pick">
+  <h2 id="pick">下载内核</h2>
+  <article class="card" id="oplus">
+    <h3>OPlus 内核：一加 / OPPO / 真我 / POCO</h3>
+    <p>每个内核版本一个包，不再分机型。root 管理器任选：<a href="https://github.com/tiann/KernelSU">KernelSU</a>、<a href="https://github.com/KernelSU-Next/KernelSU-Next">KernelSU Next</a>、<a href="https://github.com/SukiSU-Nova/SukiSU-Nova">SukiSU Nova</a>（原 SukiSU Ultra）、<a href="https://github.com/Baka-SU/BakaSU">BakaSU</a> 或 <a href="https://github.com/LyraVoid/FinaSU">FinaSU</a>，管理器应用在同一个 Release 里。</p>
+    <p>刷过了吗？无论正常还是无限重启，都请<a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/issues/new?template=test.yml">告诉我们</a>，可以用中文填写。</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/releases/latest">下载最新版</a>
+      <a class="btn ghost" href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/blob/master/README_zh.md">中文说明</a>
+    </div>
+  </article>
+  <h3 class="more">一加分机型内核</h3>
+  <div class="roots">
+    <article class="card">
+      <h3>SukiSU Nova</h3>
+      <p>原 SukiSU Ultra，集成 SUSFS，附管理器应用。</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/Bouteillepleine/OnePlus-SukiSu_NMS/releases/latest">下载</a>
+        <a class="btn ghost" href="https://github.com/Bouteillepleine/OnePlus-SukiSu_NMS/blob/master/README_zh.md">中文说明</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>KernelSU Next</h3>
+      <p>集成 SUSFS，附管理器应用。</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/Bouteillepleine/OnePlus-KsuNext_NMS/releases/latest">下载</a>
+        <a class="btn ghost" href="https://github.com/Bouteillepleine/OnePlus-KsuNext_NMS/blob/master/README_zh.md">中文说明</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>BakaSU</h3>
+      <p>集成 SUSFS，附管理器应用。</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/Bouteillepleine/OnePlus-BakaSu_NMS/releases/latest">下载</a>
+        <a class="btn ghost" href="https://github.com/Bouteillepleine/OnePlus-BakaSu_NMS/blob/master/README_zh.md">中文说明</a>
+      </div>
+    </article>
+  </div>
+  <p class="warn" id="oneplus-16"><strong>一加 16：招募测试者。</strong>目前还没有人确认这些内核能在手机上启动。仅适用于国行 PYB110，系统 17.0.2.301 或 302。<a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/blob/master/docs/oneplus16_zh.md">请先阅读指南</a>。升级到 302 后切勿降级到 301。</p>
+  <p class="warn">解锁 Bootloader 会清除全部数据。自定义内核可能导致硬件密钥认证失效，部分银行应用可能无法使用。刷入前请先备份原厂 <code>boot.img</code>。国行一加，系统是 ColorOS 17？<a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/blob/master/README_zh.md#coloros17-fastboot">请先检查 fastboot</a>。</p>
+</section>
+
+<section aria-labelledby="devices">
+  <h2 id="devices">支持机型</h2>
+  <p>OPlus 内核的机型列表，括号内为国行型号。先确认机型，再用 <code>uname -r</code> 核对内核版本，两项都对应才能刷入。</p>
+  <input id="filter" type="search" placeholder="查找机型，例如 一加 15 或 PLK110" aria-label="查找机型">
+  <p id="nomatch">没有找到。请查看<a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/blob/master/README_zh.md">中文说明</a>中的完整列表。</p>
+
+  <div class="kgroup"><h3>OPlus-5.10 · <code>5.10.*-android12-*</code></h3><ul>
+    <li>一加 10 Pro（NE2210）</li><li>一加 Ace（PGKM10）</li><li>一加 Ace Pro（PGP110）</li><li>一加 Ace 竞速版（PGZ110）</li><li>一加 Ace 2（PHK110）</li><li>一加 Ace 2V（PHP110）</li><li>OPPO Find X5 Pro 天玑版（PFFM20）</li><li>OPPO Find N2（PGU110）</li><li>OPPO Find N2 Flip（PGT110）</li><li>OPPO Reno8 Pro+（PFZM10）</li><li>OPPO Reno9 Pro（PGX110）</li><li>OPPO Reno9 Pro+（PGW110）</li><li>OPPO Reno10 Pro（PHV110）</li><li>OPPO Reno10 Pro+（PHU110）</li><li>OPPO Reno11 Pro（PJJ110）</li><li>OPPO Pad 2（OPD2201）</li><li>一加 10T <small>海外版</small></li><li>一加 11R <small>海外版</small></li><li>一加 10R <small>海外版</small></li><li>一加 Nord 3 <small>海外版</small></li><li>一加平板（2023） <small>海外版</small></li><li>一加 Pad Go <small>海外版</small></li><li>OPPO Find X5 Pro <small>海外版</small></li>
+  </ul></div>
+
+  <div class="kgroup"><h3>OPlus-5.15 · <code>5.15.*-android13-*</code></h3><ul>
+    <li>一加 11（PHB110）</li><li>一加 Ace 2 Pro（PJA110）</li><li>一加 Ace 3（PJE110）</li><li>OPPO Find N3（PHN110）</li><li>OPPO Find X6 Pro（PGEM10）</li><li>OPPO K12（PJR110）</li><li>OPPO K12 Plus（PKS110）</li><li>OPPO PLL110</li><li>一加 12R <small>海外版</small></li><li>一加 Open <small>海外版</small></li><li>一加 Nord CE4 <small>海外版</small></li>
+  </ul></div>
+
+  <div class="kgroup"><h3>OPlus-6.1 · <code>6.1.*-android14-*</code>（高通）</h3><ul>
+    <li>一加 12（PJD110）</li><li>一加 Ace 3 Pro（PJX110）</li><li>一加 Ace 3V（PJF110）</li><li>一加 Ace 5（PKG110）</li><li>一加平板 Pro（OPD2404）</li><li>一加 Turbo 6V（PLY110）</li><li>OPPO Find X7 Ultra（PHY110）</li><li>OPPO K12s（PLD110）</li><li>OPPO Pad 3 Pro（OPD2401）</li><li>真我 GT5 Pro（RMX3888）</li><li>真我 GT6（RMX3800）</li><li>一加 13R <small>海外版</small></li><li>一加 Nord 4 <small>海外版</small></li><li>一加 Nord 5 <small>海外版</small></li><li>一加 Nord CE6 <small>海外版</small></li><li>一加平板 2（骁龙版） <small>海外版</small></li><li>OPPO K13 5G <small>海外版</small></li>
+  </ul></div>
+
+  <div class="kgroup"><h3>OPlus-6.1-MTK · <code>6.1.*-android14-*</code>（联发科）</h3><ul>
+    <li>一加 Ace 5 竞速版（PLF110）</li><li>一加 Turbo 6X（未验证）</li><li>一加平板（OPD2407）</li><li>OPPO K15（PYD110）</li><li>一加 Nord CE5 <small>海外版</small></li><li>一加 Pad Go 2 <small>海外版</small></li><li>OPPO Reno16 F <small>海外版</small></li><li>真我 16 Pro <small>海外版</small></li><li>真我 GT7（RMX5061） <small>海外版</small></li>
+  </ul></div>
+
+  <div class="kgroup"><h3>OPlus-6.6 · <code>6.6.*-android15-*</code></h3><ul>
+    <li>一加 13（PJZ110）</li><li>一加 13T（PKX110）</li><li>一加 Ace 5 Pro（PKR110）</li><li>一加 Ace 5 至尊版（PLC110）</li><li>一加 Ace 6（PLQ110）</li><li>一加 Turbo 6（PLU110）</li><li>一加平板 2（天玑版，未验证）</li><li>一加平板 2 Pro（OPD2413）</li><li>OPPO Find N5（PKH110）</li><li>OPPO Find X8（PKB110）</li><li>OPPO Find X8 Pro（PKC110）</li><li>OPPO Find X8 Ultra（PKJ110）</li><li>OPPO Find X8s（PKT110）</li><li>OPPO Find X8s+（PLB110）</li><li>OPPO Reno14 Pro（PKZ110）</li><li>OPPO Reno15 Pro（PLV110）</li><li>OPPO Reno15c（PMD110）</li><li>OPPO Reno16（PMM110）</li><li>OPPO Reno16 Pro（PMK110）</li><li>OPPO K13 Turbo（PLM110）</li><li>OPPO K13 Turbo Pro（PLE110）</li><li>OPPO K15 Pro（PMH110）</li><li>OPPO K15 Pro+（PMG110）</li><li>OPPO Pad 4 Pro（OPD2409）</li><li>OPPO Pad 5（OPD2506）</li><li>真我 GT7（RMX6688，未验证）</li><li>真我 GT7 Pro（RMX5010）</li><li>一加 13S <small>海外版</small></li><li>一加 Nord 6 <small>海外版</small></li><li>一加平板 3 <small>海外版</small></li><li>OPPO Find X9s <small>海外版</small></li><li>OPPO Reno15 5G <small>海外版</small></li><li>真我 16 Pro+ <small>海外版</small></li><li>真我 GT7T <small>海外版</small></li>
+  </ul></div>
+
+  <div class="kgroup"><h3>OPlus-6.12-GEN5 · <code>6.12.*-android16-5-*</code></h3><ul>
+    <li>一加 15（PLK110）</li><li>一加 15T（PLZ110）</li><li>一加 Ace 6T（PLR110）</li><li>OPPO Find N6（PLP110）</li><li>OPPO Find X9（PLJ110）</li><li>OPPO Find X9 Pro（PLG110）</li><li>真我 GT8 Pro（RMX5200）</li><li>真我 Neo8（RMX8899）</li><li>一加 15R <small>海外版</small></li>
+  </ul></div>
+
+  <div class="kgroup"><h3>OPlus-6.12-GEN6 · <code>6.12.*-android16-6-*</code></h3><ul>
+    <li>一加 15（PLK110）</li><li>一加 15T（PLZ110）</li><li>一加 Ace 6T（PLR110）</li><li>一加 Ace 6 至尊版（PMB110）</li><li>一加平板 3 Pro（OPD2513）</li><li>OPPO Find N6（PLP110）</li><li>OPPO Find X9（PLJ110）</li><li>OPPO Find X9 Pro（PLG110）</li><li>OPPO Find X9 Ultra（PMA110）</li><li>OPPO Find X9s Pro（PME110）</li><li>OPPO Pad 5 Pro（OPD2511）</li><li>OPPO Pad Mini（OPD2515）</li><li>真我 GT8 Pro（RMX5200）</li><li>真我 Neo8（RMX8899）</li><li>一加 15R <small>海外版</small></li><li>一加平板 4 <small>海外版</small></li>
+  </ul></div>
+
+  <div class="kgroup"><h3>OPlus-6.18 · <code>6.18.*-android17-*</code>（招募测试者）</h3><ul>
+    <li>一加 16（PYB110）</li>
+  </ul></div>
+
+  <div class="kgroup"><h3>POCO：可能可用，刷入时安装程序会显示警告</h3><ul>
+    <li>POCO F4 GT <small>5.10</small></li><li>POCO F5 <small>5.10</small></li><li>POCO F5 Pro <small>5.10</small></li><li>POCO X6 5G <small>5.10</small></li><li>POCO M6 Pro 5G <small>5.10</small></li><li>POCO Pad <small>5.10</small></li><li>POCO Pad 5G <small>5.10</small></li><li>POCO F6 Pro <small>5.15</small></li><li>POCO Pad C1 <small>5.15</small></li><li>POCO F7 <small>6.6</small></li><li>POCO F7 Ultra <small>6.6</small></li><li>POCO F8 Pro <small>6.6</small></li><li>POCO X8 <small>6.6</small></li><li>POCO X8s <small>6.6</small></li><li>POCO M7 5G <small>6.6</small></li><li>POCO M8 5G <small>6.6</small></li><li>POCO M8 Power 5G <small>6.6</small></li><li>POCO C85x 5G <small>6.6</small></li><li>POCO F8 Ultra <small>6.12-GEN6</small></li><li>POCO F9 Pro <small>6.12-GEN6</small></li><li>POCO F9 Ultra <small>6.12-GEN6</small></li>
+  </ul></div>
+
+  <p>同时列在两个 6.12 内核下的机型：GEN5 对应 16.0.10.50x 及更早的 Android 16；GEN6 对应 Android 17，以及 16.0.10.600 起的最后几版国际版 Android 16（GT8 Pro 为 16.0.9.404 起）。</p>
+</section>
+
+<section aria-labelledby="features">
+  <h2 id="features">内核功能</h2>
+  <ul class="features">
+    <li><a href="https://gitlab.com/simonpunk/susfs4ksu">SUSFS</a> v2.4.0，隐藏 root</li>
+    <li>可选 <a href="https://github.com/Bouteillepleine/NoMount-Suite/blob/main/README_zh.md">NoMount Suite</a>：无需挂载即可加载模块</li>
+    <li>每个内核 26 至 44 个高危 CVE 修复</li>
+    <li>保留<a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/blob/master/docs/features_zh.md#protections">谷歌的内核防护</a></li>
+    <li><a href="https://github.com/firelzrd/bore-scheduler">BORE</a> CPU 调度器与 <a href="https://github.com/firelzrd/adios">ADIOS</a> I/O 调度器</li>
+    <li>BBRv3，WireGuard</li>
+    <li><a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/blob/master/docs/features_zh.md#alarms">临近闹钟时更快休眠</a></li>
+    <li><a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/blob/master/docs/features_zh.md#usb-900ma">电脑 USB 口充电 900 mA</a></li>
+    <li>所有地区均支持 <a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/blob/master/docs/features_zh.md#pps-55w">55 W PPS</a></li>
+    <li>5.10 与 5.15 支持<a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/blob/master/docs/features_zh.md#bypass-charging">旁路充电</a></li>
+    <li><a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/blob/master/docs/features_zh.md#memory-cleanup">更快的内存清理</a></li>
+    <li>Droidspaces 与 NTSync</li>
+    <li>发布前每个内核都与原厂驱动对比</li>
+  </ul>
+  <p>以上为 OPlus 内核的功能，并非每个内核都包含全部功能：<a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/blob/master/docs/features_zh.md">完整功能表</a>。</p>
+</section>
+
+<section aria-labelledby="install">
+  <h2 id="install">安装方法</h2>
+  <p>需要：已解锁的 Bootloader、原厂 <code>boot.img</code> 备份，以及 <a href="https://github.com/fatalcoder524/KernelFlasher/releases">Kernel Flasher</a>。</p>
+  <ol>
+    <li>将原厂 <code>boot.img</code> 与 <code>uname -a</code> 保存到电脑，每次 OTA 后重新保存。</li>
+    <li>在最新 Release 中下载对应内核的 <code>AK3_</code> ZIP，以及同一 root 管理器的应用。</li>
+    <li>用 Kernel Flasher 刷入 ZIP，然后安装管理器应用。</li>
+    <li>重启，打开管理器，再重启一次。</li>
+  </ol>
+  <p>手机无法启动？不要同意清除数据，请先用备份执行 <code>fastboot flash boot boot.img</code>。</p>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">常见问题</h2>
+  <details>
+    <summary>应该选哪个 root 管理器？</summary>
+    <p>各版本的内核与补丁相同，只有 root 及其管理器应用不同。请使用与内核同一个 Release 中的管理器应用。</p>
+  </details>
+  <details>
+    <summary>BakaSU 与 KernelSU Next 有什么区别？</summary>
+    <p>在我们的构建中，两者的内核与补丁相同，都包含 SUSFS，只有 root 及其管理器应用不同。在 BakaSU 上使用 SUSFS 模块时，请先在管理器设置中关闭 SUSFS 管理器，否则 <code>su</code> 会失效。</p>
+  </details>
+  <details>
+    <summary>应该下载哪个 ZIP？</summary>
+    <p>在上面的列表中找到你的机型，并用 <code>uname -r</code> 核对。例如一加 15 在 ColorOS 17 上使用 <code>OPlus-6.12-GEN6</code>，SukiSU 版的文件名是 <code>AK3_OPlus-6.12-GEN6_SUKISU_….zip</code>。</p>
+  </details>
+  <details>
+    <summary>支持 ColorOS 吗？</summary>
+    <p>支持。这些内核适用于 ColorOS 与 OxygenOS 16、17。</p>
+  </details>
+  <details>
+    <summary>Play Integrity 无法通过怎么办？</summary>
+    <p>每个内核都带有某一版固件的原厂名称与构建日期。如果你的手机运行其他版本，DEVICE 和 STRONG 可能无法通过。请设置你自己固件的内核名称，每次系统更新后都要重新设置：<a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS/blob/master/docs/play-integrity_zh.md">方法</a>。</p>
+  </details>
+  <details>
+    <summary>NoMount Suite 是什么？</summary>
+    <p>一个无需挂载即可加载模块的元模块。它已内置在这些内核中，未安装其 <code>00_</code> 模块时不会启用。</p>
+  </details>
+  <details>
+    <summary>如何恢复原厂内核？</summary>
+    <p>在 fastboot 中刷回原厂 <code>boot.img</code>：<code>fastboot flash boot boot.img</code>。</p>
+  </details>
+</section>
+
+<footer>
+  <a href="https://github.com/Bouteillepleine/OPlus-Kernels_SUSFS_NMS">OPlus 内核</a> ·
+  <a href="https://github.com/Bouteillepleine/OnePlus-SukiSu_NMS">SukiSU Nova</a> ·
+  <a href="https://github.com/Bouteillepleine/OnePlus-KsuNext_NMS">KernelSU Next</a> ·
+  <a href="https://github.com/Bouteillepleine/OnePlus-BakaSu_NMS">BakaSU</a> ·
+  <a href="https://github.com/Bouteillepleine/NoMount-Suite">NoMount Suite</a>
+</footer>
+
+</main>
+<script>
+const norm = s => s.toLowerCase().replace(/\s+/g, '').replace(/oneplus/g, '一加').replace(/realme/g, '真我').replace(/欧珀/g, 'oppo');
+const f = document.getElementById('filter');
+const groups = [...document.querySelectorAll('.kgroup')];
+f.addEventListener('input', () => {
+  const q = norm(f.value);
+  let any = false;
+  for (const g of groups) {
+    let hit = false;
+    for (const li of g.querySelectorAll('li')) {
+      const m = !q || norm(li.textContent).includes(q);
+      li.classList.toggle('hide', !m);
+      hit ||= m;
+    }
+    g.classList.toggle('hide', !hit);
+    any ||= hit;
+  }
+  document.getElementById('nomatch').style.display = any ? 'none' : 'block';
+});
+</script>
+</body>
+</html>
